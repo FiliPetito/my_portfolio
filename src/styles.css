@@ -1,3 +1,28 @@
 /* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
 
-@import 'tailwindcss';
+@theme {
+  --color-bg: #F4F1EA;
+  --color-ink: #201F1B;
+  --color-muted: #5C5A52;
+  --color-body: #4A483F;
+  --color-faint: #8B887D;
+  --color-accent: #C6512E;
+  --color-line: #D2CFC9;
+  --color-dark: #212721;
+  --color-dark-box: #272E26;
+  --color-dark-border: #3A4338;
+
+  --font-sans: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --breakpoint-md: 960px;
+  --container-wrap: 1280px;
+
+  --animate-pulse2: pulse2 2.4s ease-in-out infinite;
+  --animate-marquee: marquee 40s linear infinite;
+  @keyframes pulse2 { 0%,100% { opacity: 1 } 50% { opacity: .35 } }
+  @keyframes marquee { to { transform: translateX(-50%) } }
+}
+
+html{scroll-behavior:smooth}
