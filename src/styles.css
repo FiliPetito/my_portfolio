@@ -26,8 +26,7 @@
 }
 
 html{scroll-behavior:smooth}
-
-
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 
 .marquee{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 86%,transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 86%,transparent 100%)}
 .marquee:hover .m-track{animation-play-state:paused}

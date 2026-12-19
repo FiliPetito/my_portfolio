@@ -8,6 +8,7 @@ import { ProjectsComponent } from './component/projects-component/projects-compo
 import { LearningComponent } from './component/learning-component/learning-component';
 import { ContactUsComponent } from './component/contact-us-component/contact-us-component';
 import { AnchorComponent } from './component/anchor-component/anchor-component';
+import { SkillsComponent } from './component/skills-component/skills-component';
 
 @Component({
   selector: 'app-root',
@@ -21,6 +22,7 @@ import { AnchorComponent } from './component/anchor-component/anchor-component';
     LearningComponent,
     ContactUsComponent,
     AnchorComponent,
+    SkillsComponent,
   ],
   templateUrl: './app.html',
   styleUrl: './app.css',
