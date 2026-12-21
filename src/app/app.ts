@@ -13,7 +13,6 @@ import { SkillsComponent } from './component/skills-component/skills-component';
 @Component({
   selector: 'app-root',
   imports: [
-    RouterOutlet,
     HeaderComponent,
     HomeComponent,
     AboutMeComponent,
@@ -28,5 +27,4 @@ import { SkillsComponent } from './component/skills-component/skills-component';
   styleUrl: './app.css',
 })
 export class App {
-  protected readonly title = signal('my_portfolio');
 }
