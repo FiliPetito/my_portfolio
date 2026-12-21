@@ -42,8 +42,6 @@ export class AnchorComponent implements AfterViewInit, OnDestroy {
       const el = document.getElementById(l.nativeElement.getAttribute('href')!.slice(1));
       if (el) this.io.observe(el);
     }
-
-
   }
 
   private setActive(id: string) {
