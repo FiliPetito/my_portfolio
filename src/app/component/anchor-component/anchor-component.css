@@ -1,0 +1,2 @@
+.side-nav a.is-active .dot { background: #201F1B; transform: scale(1.45); }
+.side-nav a.is-active .lbl { opacity: 1; translate: none; color: #201F1B; }

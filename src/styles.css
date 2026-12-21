@@ -1,3 +1,52 @@
 /* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
 
-@import 'tailwindcss';
+@theme {
+  --color-bg: #F4F1EA;
+  --color-ink: #201F1B;
+  --color-muted: #5C5A52;
+  --color-body: #4A483F;
+  --color-faint: #8B887D;
+  --color-accent: #C6512E;
+  --color-line: #D2CFC9;
+  --color-dark: #212721;
+  --color-dark-box: #272E26;
+  --color-dark-border: #3A4338;
+
+  --font-sans: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --breakpoint-md: 960px;
+  --container-wrap: 1280px;
+
+  --animate-pulse2: pulse2 2.4s ease-in-out infinite;
+  --animate-marquee: marquee 40s linear infinite;
+  @keyframes pulse2 { 0%,100% { opacity: 1 } 50% { opacity: .35 } }
+  @keyframes marquee { to { transform: translateX(-50%) } }
+}
+
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+
+.marquee{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 86%,transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 86%,transparent 100%)}
+.marquee:hover .m-track{animation-play-state:paused}
+
+.tags{list-style:none;display:flex;flex-wrap:wrap;gap:6px 8px}
+.tags li{font:400 11.5px 'JetBrains Mono',monospace;color:#7A776C;border:1px solid #D2CFC9;border-radius:6px;padding:4px 8px}
+.tags-lg{gap:8px 10px}
+.tags-lg li{font:500 14px 'Inter',sans-serif;color:#201F1B;padding:8px 14px;border-radius:8px;background:rgba(255,255,255,.4)}
+
+a:focus-visible{outline:2px solid #C6512E;outline-offset:3px;border-radius:4px}
+
+/* Menu laterale: voce attiva (la classe .active la imposta script.js) */
+.side-nav a.active .dot{background:#C6512E;box-shadow:0 0 0 4px rgba(198,81,46,.14)}
+@media (min-width:1500px){
+  .side-nav a.active .lbl{opacity:1;transform:none;color:#C6512E}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none;transition:none}
+  .animate-pulse2,.animate-marquee{animation:none}
+}
+

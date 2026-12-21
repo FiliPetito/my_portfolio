@@ -1,60 +1,85 @@
-# MyPortfolio
+# My Portfolio
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.34.
+Sito portfolio personale di **Filippo Petito**, Back-end Developer (Java & Spring).
+Applicazione single-page costruita con [Angular](https://angular.dev) 21 e componenti standalone (SPA statica, da pubblicare su FirebaseService Hosting).
 
-## Development server
+## Stack tecnologico
 
-To start a local development server, run:
+| Tecnologia | Scopo |
+| --- | --- |
+| Angular 21 + TypeScript | Framework UI (componenti standalone) |
+| Tailwind CSS v4 | Stile (tema personalizzato in `src/styles.css`) |
+| Vitest | Test unitari (`ng test`) |
+| Prettier | Formattazione del codice |
 
-```bash
-ng serve
-```
+## Requisiti
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- Node.js ^20.19.0 || ^22.12.0 (richiesto da Angular 21)
+- npm
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Getting started
 
 ```bash
-ng generate --help
+npm install
+npm start          # = ng serve
 ```
 
-## Building
+Poi apri <http://localhost:4200/> nel browser. La pagina viene ricaricata automaticamente a ogni modifica dei file sorgente.
 
-To build the project run:
+## Script disponibili
+
+| Script | Descrizione |
+| --- | --- |
+| `npm start` | Avvia il server di sviluppo (`ng serve`) |
+| `npm run build` | Build di produzione (SPA statica) in `dist/my_portfolio/browser/` |
+| `npm run watch` | Build di sviluppo in modalità watch |
+| `npm test` | Esegue i test unitari con Vitest (`ng test`) |
+
+### Produzione
 
 ```bash
-ng build
+npm run build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+La build genera l'output in `dist/my_portfolio/browser/`: una SPA statica (HTML, JS, CSS) pronta da pubblicare su FirebaseService Hosting.
 
-## Running unit tests
+## Struttura del progetto
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+```
+src/
+├── main.ts               # Entry point client
+├── styles.css            # Stili globali e tema Tailwind (@theme)
+└── app/
+    ├── app.html          # Template del componente radice
+    └── component/
+        ├── header-component/       # Barra fissa in alto
+        ├── home-component/         # Sezione hero (#home)
+        ├── about-me-component/     # Chi sono (#about-me)
+        ├── experiences-component/  # Esperienze (#experiences)
+        ├── projects-component/     # Progetti (#projects)
+        ├── skills-component/       # Competenze (#skills)
+        ├── learning-component/     # Formazione (#learning)
+        ├── contact-us-component/   # Contatti (#contact-us)
+        └── anchor-component/       # Navigazione laterale con ancore (scroll-spy)
+```
+
+La pagina è una single page composta dalle sezioni: Home, Chi sono, Esperienze, Progetti, Competenze, Formazione e Contatti. La navigazione tra le sezioni è gestita da `anchor-component`, che evidenziona la sezione attiva durante lo scroll.
+
+## Asset
+
+I file statici risiedono in `public/` e vengono copiati immutati nell'output della build:
+
+- `favicon.ico`
+- `img/photo_profile.jpg` — foto profilo
+
+## Test
 
 ```bash
-ng test
+npm test
 ```
 
-## Running end-to-end tests
+Ogni componente ha un file `.spec.ts` con i relativi test unitari.
 
-For end-to-end (e2e) testing, run:
+## Stile del codice
 
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
-"# My Portfolio" 
+Viene usato Prettier con la configurazione definita in `.prettierrc` (virgolette singole, print width 100, parser Angular per i file HTML) e le regole di `editorconfig`.
