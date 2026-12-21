@@ -1,7 +1,7 @@
 # My Portfolio
 
 Sito portfolio personale di **Filippo Petito**, Back-end Developer (Java & Spring).
-Applicazione single-page costruita con [Angular](https://angular.dev) 21 e componenti standalone (SPA statica, da pubblicare su Firebase Hosting).
+Applicazione single-page costruita con [Angular](https://angular.dev) 21 e componenti standalone (SPA statica, da pubblicare su FirebaseService Hosting).
 
 ## Stack tecnologico
 
@@ -41,7 +41,7 @@ Poi apri <http://localhost:4200/> nel browser. La pagina viene ricaricata automa
 npm run build
 ```
 
-La build genera l'output in `dist/my_portfolio/browser/`: una SPA statica (HTML, JS, CSS) pronta da pubblicare su Firebase Hosting.
+La build genera l'output in `dist/my_portfolio/browser/`: una SPA statica (HTML, JS, CSS) pronta da pubblicare su FirebaseService Hosting.
 
 ## Struttura del progetto
 
