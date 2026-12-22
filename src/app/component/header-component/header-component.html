@@ -23,5 +23,13 @@
         Back-end
       </span>
     </div>
+
+    @if (user()) {
+      <button
+        class="rounded-md border border-line bg-white/40 px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-[.18em] uppercase text-ink transition hover:bg-ink hover:text-bg"
+        (click)="goToAdmin()">
+        Admin
+      </button>
+    }
   </div>
 </header>

@@ -13,11 +13,12 @@ export interface Section {
   href: string;
 }
 
-export interface Experience extends DurationModel{
+export interface Experience extends DurationModel {
   address: string;
   companyName: string;
   description: string;
   role: string;
+  activities?: string[]; // facoltativo: le esperienze già salvate non ce l'hanno
   skills: string[];
   isStage: boolean;
 }
@@ -58,11 +59,12 @@ export interface ProfileContent {
   email: string;
   phoneNumber: string;
   address: string;
-  aboutMe: string[];
-  sections: Section[];
-  technologies: string[];
-  experiences: Experience[];
-  projects: Project[];
-  skills: Skill[];
+  aboutMe?: string[] | null;
+  sections?: Section[] | null;
+  technologies?: string[] | null;
+  experiences?: Experience[] | null;
+  projects?: Project[] | null;
+  skills?: Skill[] | null;
+  education?: EducationModel[] | null;
+  certification?: CertificationModel[] | null;
 }
-

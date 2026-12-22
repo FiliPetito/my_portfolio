@@ -1,0 +1,17 @@
+<main class="grid min-h-screen place-items-center px-6">
+  <div class="text-center">
+    <button
+      class="font-mono text-sm font-medium tracking-[.35em] text-ink border border-ink bg-transparent px-8 py-4 transition hover:bg-ink hover:text-bg focus-visible:outline-2 focus-visible:outline-accent"
+      [disabled]="loading"
+      (click)="login()">
+      @if (loading) {
+        <span class="mr-2 inline-block h-3.5 w-3.5 animate-spin rounded-full border-2 border-current border-t-transparent align-middle"></span>
+      }
+      entra nel bo
+    </button>
+
+    @if (error) {
+      <p class="mt-6 text-sm text-accent">{{ error }}</p>
+    }
+  </div>
+</main>
