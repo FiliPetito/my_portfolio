@@ -5,90 +5,60 @@
       <h1 class="mt-6 text-[clamp(34px,3.6vw,46px)] font-extrabold tracking-[-.025em] leading-[1.05] max-w-[380px] reveal d2">Esperienze lavorative</h1>
     </div>
     <ol class="relative before:hidden md:before:block before:content-[''] before:absolute before:left-[190px] before:top-3 before:bottom-[42px] before:w-px before:bg-line">
-      <li class="relative grid md:grid-cols-[150px_24px_1fr] gap-x-7 gap-y-2 pb-10 md:pb-[52px] reveal">
-        <span class="font-mono font-medium text-[12.5px] leading-6 tracking-[.05em] text-[#8A877C]">02/2025 — oggi</span>
-        <span class="hidden md:block w-[9px] h-[9px] rounded-full border-2 mt-[7px] justify-self-center bg-accent border-accent shadow-[0_0_0_5px_rgba(198,81,46,.13)]" aria-hidden="true"></span>
-        <div>
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div class="flex flex-wrap items-baseline gap-3 text-[17px] leading-6 font-semibold tracking-[-.01em]">ESIS S.r.l. · Reply · Unipol <span class="font-mono font-normal text-xs text-[#9A978C] tracking-[.04em]">Napoli</span></div>
-            <span class="font-mono font-medium text-[10.5px] leading-none tracking-[.14em] uppercase px-[11px] py-1.5 rounded-full border whitespace-nowrap border-accent/50 text-accent">In corso</span>
-          </div>
-          <div class="mt-1.5 text-sm font-medium text-muted">Back-end Developer</div>
-          <p class="mt-2.5 text-[15px] leading-[1.65] text-[#6B6860]">Sviluppo e manutenzione del back-end di un portale clienti basato su architettura a microservizi.</p>
-          <ul class="mt-3 pl-[18px] list-disc text-sm leading-[1.6] text-[#6B6860] space-y-[5px]"><li>Sviluppo dei moduli di login, autenticazione e gestione dei ruoli, con validazione del SID.</li><li>Integrazione con servizi di terze parti tramite chiamate REST.</li><li>Sviluppo e manutenzione di batch per l’elaborazione automatizzata dei dati.</li><li>Lettura e scrittura di messaggi su code JMS per la comunicazione asincrona tra componenti e servizi.</li><li>Scrittura e automazione dei test delle API REST con RestAssured e JUnit; test funzionali con Postman e Swagger.</li><li>Analisi funzionale e tecnica per nuove evolutive e gestione delle configurazioni esterne del progetto.</li></ul>
-          <ul class="tags mt-4"><li>Java</li><li>Spring MVC</li><li>Python</li><li>SQL</li><li>JMS</li><li>MapStruct</li><li>Oracle</li><li>Git</li><li>Jenkins</li><li>Postman</li><li>Swagger</li><li>JUnit</li><li>RestAssured</li></ul>
-        </div>
-      </li>
-      <li class="relative grid md:grid-cols-[150px_24px_1fr] gap-x-7 gap-y-2 pb-10 md:pb-[52px] reveal">
-        <span class="font-mono font-medium text-[12.5px] leading-6 tracking-[.05em] text-[#8A877C]">06/2024 — 02/2025</span>
-        <span class="hidden md:block w-[9px] h-[9px] rounded-full border-2 mt-[7px] justify-self-center bg-bg border-[#B4AF9F]" aria-hidden="true"></span>
-        <div>
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div class="flex flex-wrap items-baseline gap-3 text-[17px] leading-6 font-semibold tracking-[-.01em]">Alten · IREN <span class="font-mono font-normal text-xs text-[#9A978C] tracking-[.04em]">Napoli</span></div>
+
+      @for (experience of getExperiences(); track $index) {
+        <li class="relative grid md:grid-cols-[150px_24px_1fr] gap-x-7 gap-y-2 pb-10 md:pb-13 reveal">
+          <span class="font-mono font-medium text-[12.5px] leading-6 tracking-wider text-[#8A877C]"> {{ experience.startDate.toDate() | date: 'MM/y' }} — {{ experience.endDate ? (experience.endDate.toDate() |  date: 'MM/y') : 'Presente' }}</span>
+          <span [ngClass]="!experience.endDate ? 'bg-accent border-accent animate-pulse2 shadow-[0_0_0_5px_rgba(198,81,46,.13)]' : 'bg-bg border-[#B4AF9F]'"
+            class="hidden md:block w-2.25 h-2.25 rounded-full border-2 mt-1.75 justify-self-center " aria-hidden="true"></span>
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-baseline gap-3 text-[17px] leading-6 font-semibold tracking-[-.01em]">
+                {{ experience.companyName }}
+                <span class="font-mono font-normal text-xs text-[#9A978C] tracking-[.04em]">
+                  {{ experience.address }}
+                </span>
+              </div>
+              @if(!experience.endDate) {
+                <span class="font-mono font-medium text-[10.5px] leading-none tracking-[.14em] uppercase px-[11px] py-1.5 rounded-full border whitespace-nowrap border-accent/50 text-accent">
+                  In corso
+                </span>
+              }
+              @if(experience.isStage) {
+                <span class="font-mono font-medium text-[10.5px] leading-none tracking-[.14em] uppercase px-[11px] py-1.5 rounded-full border whitespace-nowrap border-line text-[#8A877C]">
+                  Stage
+                </span>
+              }
+            </div>
+            <div class="mt-1.5 text-sm font-medium text-muted">
+              {{ experience.role }}
+            </div>
+            <p class="mt-2.5 text-[15px] leading-[1.65] text-[#6B6860]">
+             {{ experience.description }}
+            </p>
+            @if (experience.activities) {
+              <ul class="mt-3 pl-4.5 list-disc text-sm leading-[1.6] text-[#6B6860] space-y-1.25">
+                @for (activity of experience.activities; track $index) {
+                  <li>
+                    {{ activity }}
+                  </li>
+                }
+              </ul>
+            }
+
+            @if (experience.skills) {
+              <ul class="tags mt-4">
+                @for (skill of experience.skills; track $index){
+                  <li>
+                    {{ skill }}
+                  </li>
+                }
+              </ul>
+            }
 
           </div>
-          <div class="mt-1.5 text-sm font-medium text-muted">Back-end Developer</div>
-          <p class="mt-2.5 text-[15px] leading-[1.65] text-[#6B6860]">Sviluppo di una funzionalità evolutiva per la gestione completa dei nuovi allacci sui contatori, all’interno di un’applicazione Spring containerizzata con Docker, con architettura a microservizi e pattern MVC.</p>
-          <ul class="mt-3 pl-[18px] list-disc text-sm leading-[1.6] text-[#6B6860] space-y-[5px]"><li>Inserimento e convalida dei dati dei nuovi allacci, con salvataggio dei documenti sul database Oracle.</li><li>Convalida tramite servizi di terze parti, con gestione di file ZIP e base64 e salvataggio del log di request e response in formato JSON.</li><li>Gestione delle richieste di appuntamento: recupero degli slot disponibili, conferma o modifica e generazione del preventivo in PDF.</li><li>Sviluppo e test delle funzionalità lato back-end.</li></ul>
-          <ul class="tags mt-4"><li>Java</li><li>Spring</li><li>Docker</li><li>Microservizi</li><li>Oracle</li><li>Postman</li></ul>
-        </div>
-      </li>
-      <li class="relative grid md:grid-cols-[150px_24px_1fr] gap-x-7 gap-y-2 pb-10 md:pb-[52px] reveal">
-        <span class="font-mono font-medium text-[12.5px] leading-6 tracking-[.05em] text-[#8A877C]">05/2023 — 06/2024</span>
-        <span class="hidden md:block w-[9px] h-[9px] rounded-full border-2 mt-[7px] justify-self-center bg-bg border-[#B4AF9F]" aria-hidden="true"></span>
-        <div>
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div class="flex flex-wrap items-baseline gap-3 text-[17px] leading-6 font-semibold tracking-[-.01em]">Alten · Intesa Sanpaolo Audit <span class="font-mono font-normal text-xs text-[#9A978C] tracking-[.04em]">Napoli</span></div>
-
-          </div>
-          <div class="mt-1.5 text-sm font-medium text-muted">Sviluppatore Full-stack</div>
-          <p class="mt-2.5 text-[15px] leading-[1.65] text-[#6B6860]">Sviluppo, aggiornamento e manutenzione correttiva di applicativi per l’audit interno, con attività sia front-end sia back-end e particolare attenzione alla gestione e all’ottimizzazione di applicazioni monolitiche.</p>
-          <ul class="mt-3 pl-[18px] list-disc text-sm leading-[1.6] text-[#6B6860] space-y-[5px]"><li>Sviluppo di nuove funzionalità per applicativi esistenti.</li><li>Correzione di bug e test per garantire la qualità del software.</li><li>Collaborazione con il team per migliorare le prestazioni e l’esperienza utente.</li><li>Implementazione di soluzioni conformi ai requisiti aziendali e alle best practice di sviluppo.</li></ul>
-          <ul class="tags mt-4"><li>Java</li><li>Spring Boot</li><li>Struts</li><li>iBatis</li><li>SOAP</li><li>XML</li><li>JSP</li><li>DevExtreme</li><li>ICEfaces</li><li>jQuery</li><li>GitHub</li></ul>
-        </div>
-      </li>
-      <li class="relative grid md:grid-cols-[150px_24px_1fr] gap-x-7 gap-y-2 pb-10 md:pb-[52px] reveal">
-        <span class="font-mono font-medium text-[12.5px] leading-6 tracking-[.05em] text-[#8A877C]">04/2023 — 05/2023</span>
-        <span class="hidden md:block w-[9px] h-[9px] rounded-full border-2 mt-[7px] justify-self-center bg-bg border-[#B4AF9F]" aria-hidden="true"></span>
-        <div>
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div class="flex flex-wrap items-baseline gap-3 text-[17px] leading-6 font-semibold tracking-[-.01em]">3F &amp; EDIN <span class="font-mono font-normal text-xs text-[#9A978C] tracking-[.04em]">Napoli</span></div>
-
-          </div>
-          <div class="mt-1.5 text-sm font-medium text-muted">Full-stack Web Developer</div>
-          <p class="mt-2.5 text-[15px] leading-[1.65] text-[#6B6860]">Sviluppo, aggiornamento e manutenzione correttiva del sito ETES, con implementazione di evolutive per migliorare l’esperienza degli utenti finali.</p>
-          <ul class="mt-3 pl-[18px] list-disc text-sm leading-[1.6] text-[#6B6860] space-y-[5px]"><li>Sistema di referral link per gli sponsor degli eventi: tracciamento dei clic e degli acquisti effettuati tramite i link condivisi, con dati consultabili dal backoffice.</li><li>Pagina evento personalizzabile (titolo, colori, loghi, link e descrizioni), interamente gestita dal backoffice.</li><li>Debugging e test per garantire l’integrazione con il sistema esistente.</li></ul>
-          <ul class="tags mt-4"><li>Java EE</li><li>JSP</li><li>Hibernate</li><li>PL/SQL</li><li>AngularJS</li><li>MySQL</li><li>MongoDB</li><li>Git</li><li>SVN</li><li>Postman</li></ul>
-        </div>
-      </li>
-      <li class="relative grid md:grid-cols-[150px_24px_1fr] gap-x-7 gap-y-2 pb-10 md:pb-[52px] reveal">
-        <span class="font-mono font-medium text-[12.5px] leading-6 tracking-[.05em] text-[#8A877C]">12/2022 — 03/2023</span>
-        <span class="hidden md:block w-[9px] h-[9px] rounded-full border-2 mt-[7px] justify-self-center bg-bg border-[#B4AF9F]" aria-hidden="true"></span>
-        <div>
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div class="flex flex-wrap items-baseline gap-3 text-[17px] leading-6 font-semibold tracking-[-.01em]">3F &amp; EDIN <span class="font-mono font-normal text-xs text-[#9A978C] tracking-[.04em]">Napoli</span></div>
-            <span class="font-mono font-medium text-[10.5px] leading-none tracking-[.14em] uppercase px-[11px] py-1.5 rounded-full border whitespace-nowrap border-line text-[#8A877C]">Stage</span>
-          </div>
-          <div class="mt-1.5 text-sm font-medium text-muted">Full-stack Web Developer</div>
-          <p class="mt-2.5 text-[15px] leading-[1.65] text-[#6B6860]">Stage formativo sulle tecnologie web, con un corso intensivo su Angular e lo sviluppo di due web application, sia sul front-end sia sul back-end.</p>
-          <ul class="mt-3 pl-[18px] list-disc text-sm leading-[1.6] text-[#6B6860] space-y-[5px]"><li>Web application per l’acquisto di appartamenti, con ricerca su mappa e filtri personalizzati (Angular, Node.js, MySQL).</li><li>Web application per il noleggio di barche, con visualizzazione degli itinerari su mappa e API per l’invio di email (Angular, Spring Boot).</li><li>Debugging, test e integrazione delle nuove funzionalità.</li></ul>
-          <ul class="tags mt-4"><li>Angular</li><li>Angular Material</li><li>Node.js</li><li>Spring Boot</li><li>Hibernate</li><li>MySQL</li><li>MongoDB</li><li>Git</li><li>SVN</li></ul>
-        </div>
-      </li>
-      <li class="relative grid md:grid-cols-[150px_24px_1fr] gap-x-7 gap-y-2 pb-10 md:pb-[52px] reveal">
-        <span class="font-mono font-medium text-[12.5px] leading-6 tracking-[.05em] text-[#8A877C]">10/2022 — 12/2022</span>
-        <span class="hidden md:block w-[9px] h-[9px] rounded-full border-2 mt-[7px] justify-self-center bg-bg border-[#B4AF9F]" aria-hidden="true"></span>
-        <div>
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div class="flex flex-wrap items-baseline gap-3 text-[17px] leading-6 font-semibold tracking-[-.01em]">Innovaway <span class="font-mono font-normal text-xs text-[#9A978C] tracking-[.04em]">Napoli</span></div>
-            <span class="font-mono font-medium text-[10.5px] leading-none tracking-[.14em] uppercase px-[11px] py-1.5 rounded-full border whitespace-nowrap border-line text-[#8A877C]">Stage</span>
-          </div>
-          <div class="mt-1.5 text-sm font-medium text-muted">Full-stack Web Developer</div>
-          <p class="mt-2.5 text-[15px] leading-[1.65] text-[#6B6860]">Stage formativo con lo sviluppo di un’intelligenza artificiale in Python integrata in un sito web e la realizzazione di una web application per la gestione dei ticket con il framework iTop.</p>
-          <ul class="mt-3 pl-[18px] list-disc text-sm leading-[1.6] text-[#6B6860] space-y-[5px]"><li>Automazione e ottimizzazione di funzionalità del sito tramite un modulo di intelligenza artificiale.</li><li>Configurazione e personalizzazione di iTop; configurazione di database relazionali e non relazionali.</li><li>Partecipazione alle sessioni di debugging e test.</li></ul>
-          <ul class="tags mt-4"><li>Python</li><li>PHP</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>XML</li><li>SQL</li><li>iTop</li><li>MySQL</li><li>MongoDB</li></ul>
-        </div>
-      </li>
+        </li>
+      }
     </ol>
   </div>
 </div>
