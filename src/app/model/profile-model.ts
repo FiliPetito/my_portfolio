@@ -9,7 +9,7 @@ export interface ProfileContent {
   email: string;
   phoneNumber: string;
   address: string;
-  about_me: string;
+  aboutMe: string[];
   sections: Section[];
   technologies: string[];
 }
