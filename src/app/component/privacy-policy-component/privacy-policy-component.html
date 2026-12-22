@@ -128,76 +128,54 @@
       <!-- 4 -->
       <article>
         <h2 class="text-xl font-bold text-ink mb-4">
-          04. Servizi di terze parti
+          04. Area riservata e gestione dei contenuti
         </h2>
 
         <p>
-          Per il funzionamento e la sicurezza del sito possono
-          essere utilizzati servizi forniti da Google.
-          Questi servizi possono comportare il trattamento di
-          dati tecnici degli utenti.
+          Il sito dispone di un'area riservata (back office) utilizzata
+          esclusivamente dal titolare per la gestione e l'aggiornamento
+          dei contenuti del portfolio. L'area non è accessibile ai
+          visitatori e non prevede moduli di registrazione aperti al pubblico:
+          nessun dato personale degli utenti viene trattato in questa area.
         </p>
 
-        <div class="mt-6 space-y-6">
+        <ul class="mt-4 space-y-3 list-disc pl-6">
+          <li>
+            <strong class="text-ink">Accesso:</strong>
+            limitato esclusivamente al titolare del trattamento, tramite
+            Firebase Authentication gestita da Google Ireland Ltd.
+          </li>
 
-          <div>
-            <h3 class="font-bold text-ink">
-              Google Fonts
-            </h3>
-            <p class="mt-2">
-              Il sito utilizza font distribuiti tramite Google Fonts.
-              Il caricamento dei caratteri può comportare la
-              comunicazione dell'indirizzo IP e di informazioni
-              tecniche ai server di Google.
-            </p>
-            <a href="https://policies.google.com/privacy"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="text-accent underline text-sm">
-              Informativa privacy Google
-            </a>
-          </div>
+          <li>
+            <strong class="text-ink">Dati trattati:</strong>
+            credenziali di autenticazione e token di sessione del titolare,
+            nonché i documenti di contenuto aggiornati in Cloud Firestore.
+          </li>
 
-          <div>
-            <h3 class="font-bold text-ink">
-              Firebase Hosting e Cloud Firestore
-            </h3>
-            <p class="mt-2">
-              Il sito è ospitato tramite Firebase Hosting e può
-              utilizzare Cloud Firestore per la lettura dei
-              contenuti del portfolio.
-              Tali servizi sono forniti da Google e possono
-              trattare dati tecnici necessari all'erogazione
-              e alla sicurezza del servizio.
-            </p>
-            <a href="https://firebase.google.com/support/privacy"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="text-accent underline text-sm">
-              Privacy e sicurezza Firebase
-            </a>
-          </div>
+          <li>
+            <strong class="text-ink">Finalità:</strong>
+            gestione amministrativa e aggiornamento dei contenuti del sito.
+          </li>
 
-          <div>
-            <h3 class="font-bold text-ink">
-              Firebase App Check e reCAPTCHA Enterprise
-            </h3>
-            <p class="mt-2">
-              Il sito utilizza Firebase App Check con reCAPTCHA
-              Enterprise per contribuire a proteggere le risorse
-              Firebase da richieste automatizzate e utilizzi abusivi.
-              Il servizio può elaborare informazioni tecniche
-              relative al dispositivo, al browser e alla navigazione.
-            </p>
-            <a href="https://cloud.google.com/recaptcha/docs/overview"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="text-accent underline text-sm">
-              Informazioni su reCAPTCHA Enterprise
-            </a>
-          </div>
+          <li>
+            <strong class="text-ink">Base giuridica:</strong>
+            legittimo interesse del titolare, ai sensi dell'art. 6(1)(f) GDPR.
+          </li>
 
-        </div>
+          <li>
+            <strong class="text-ink">Misure di sicurezza:</strong>
+            l'accesso è protetto da autenticazione con verifica in due
+            fattori; la scrittura dei contenuti è consentita esclusivamente
+            all'account del titolare mediante le regole di sicurezza di Firestore.
+          </li>
+
+          <li>
+            <strong class="text-ink">Conservazione:</strong>
+            le credenziali sono conservate per il tempo necessario al
+            utilizzo dell'area; i log di autenticazione sono conservati
+            secondo le tempistiche del fornitore, senza finalità di profilazione.
+          </li>
+        </ul>
       </article>
 
       <!-- 5 -->
