@@ -12,7 +12,6 @@
 .log
 npm-debug.log
 yarn-error.log
-.log
 
 # IDEs and editors
 .idea/
