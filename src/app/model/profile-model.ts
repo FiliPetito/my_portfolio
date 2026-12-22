@@ -3,7 +3,7 @@ export interface Section {
   href: string;
 }
 
-export interface ProfileContent{
+export interface ProfileContent {
   name: string;
   surname: string;
   email: string;
@@ -11,5 +11,6 @@ export interface ProfileContent{
   address: string;
   about_me: string;
   sections: Section[];
+  technologies: string[];
 }
 
