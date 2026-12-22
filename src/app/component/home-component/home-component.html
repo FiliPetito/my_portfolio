@@ -91,6 +91,10 @@
           <span>{{ technology }}</span>
           <b class="text-[#4C5248] text-[11px]">•</b>
         }
+        @for (technology of getTechnologies(); track $index){
+          <span>{{ technology }}</span>
+          <b class="text-[#4C5248] text-[11px]">•</b>
+        }
       </div>
     </div>
   </div>
