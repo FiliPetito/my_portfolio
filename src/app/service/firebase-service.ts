@@ -8,10 +8,21 @@ import {
   onSnapshot,
 } from 'firebase/firestore';
 
+import { isDevMode } from '@angular/core';
+import { initializeAppCheck, ReCaptchaEnterpriseProvider } from 'firebase/app-check';
 import { ProfileContent } from '../model/profile-model';
 import { firebaseConfig } from './firebase-config';
 
 const app = initializeApp(firebaseConfig);
+
+if (isDevMode()) {
+  (self as any).FIREBASE_APPCHECK_DEBUG_TOKEN = true;
+}
+
+initializeAppCheck(app, {
+  provider: new ReCaptchaEnterpriseProvider('6LfYzU0uAAAAAGBK-Kmjmd3hTJnxdqI_8R1LnlLm'),
+  isTokenAutoRefreshEnabled: true,
+});
 
 export const firestore = initializeFirestore(app, {
   localCache: persistentLocalCache({
