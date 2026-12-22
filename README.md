@@ -1,7 +1,7 @@
 # My Portfolio
 
 Sito portfolio personale di **Filippo Petito**, Back-end Developer (Java & Spring).
-Applicazione single-page costruita con [Angular](https://angular.dev) 21, componenti standalone e rendering server-side (SSR).
+Applicazione single-page costruita con [Angular](https://angular.dev) 21 e componenti standalone (SPA statica, da pubblicare su FirebaseService Hosting).
 
 ## Stack tecnologico
 
@@ -9,7 +9,6 @@ Applicazione single-page costruita con [Angular](https://angular.dev) 21, compon
 | --- | --- |
 | Angular 21 + TypeScript | Framework UI (componenti standalone) |
 | Tailwind CSS v4 | Stile (tema personalizzato in `src/styles.css`) |
-| @angular/ssr + Express | Server-side rendering per la produzione |
 | Vitest | Test unitari (`ng test`) |
 | Prettier | Formattazione del codice |
 
@@ -32,30 +31,23 @@ Poi apri <http://localhost:4200/> nel browser. La pagina viene ricaricata automa
 | Script | Descrizione |
 | --- | --- |
 | `npm start` | Avvia il server di sviluppo (`ng serve`) |
-| `npm run build` | Build di produzione (browser + server) in `dist/my_portfolio/` |
+| `npm run build` | Build di produzione (SPA statica) in `dist/my_portfolio/browser/` |
 | `npm run watch` | Build di sviluppo in modalità watch |
 | `npm test` | Esegue i test unitari con Vitest (`ng test`) |
-| `npm run serve:ssr:my_portfolio` | Avvia il server SSR di produzione (`node dist/my_portfolio/server/server.mjs`) |
 
-### Produzione con SSR
+### Produzione
 
 ```bash
 npm run build
-npm run serve:ssr:my_portfolio
 ```
 
-La build genera due output in `dist/my_portfolio/`:
-
-- `browser/` — client statico (HTML, JS, CSS)
-- `server/` — server Node.js basato su Express per il rendering SSR
+La build genera l'output in `dist/my_portfolio/browser/`: una SPA statica (HTML, JS, CSS) pronta da pubblicare su FirebaseService Hosting.
 
 ## Struttura del progetto
 
 ```
 src/
 ├── main.ts               # Entry point client
-├── main.server.ts        # Entry point server
-├── server.ts             # Setup Express + Angular SSR
 ├── styles.css            # Stili globali e tema Tailwind (@theme)
 └── app/
     ├── app.html          # Template del componente radice
