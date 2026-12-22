@@ -1,30 +1,16 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { HeaderComponent } from './component/header-component/header-component';
-import { HomeComponent } from './component/home-component/home-component';
-import { AboutMeComponent } from './component/about-me-component/about-me-component';
-import { ExperiencesComponent } from './component/experiences-component/experiences-component';
-import { ProjectsComponent } from './component/projects-component/projects-component';
-import { LearningComponent } from './component/learning-component/learning-component';
-import { ContactUsComponent } from './component/contact-us-component/contact-us-component';
-import { AnchorComponent } from './component/anchor-component/anchor-component';
-import { SkillsComponent } from './component/skills-component/skills-component';
+import { FooterComponent } from './component/footer-component/footer-component';
 
 @Component({
   selector: 'app-root',
   imports: [
     HeaderComponent,
-    HomeComponent,
-    AboutMeComponent,
-    ExperiencesComponent,
-    ProjectsComponent,
-    LearningComponent,
-    ContactUsComponent,
-    AnchorComponent,
-    SkillsComponent,
+    FooterComponent,
+    RouterOutlet,
   ],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
-export class App {
-}
+export class App {}
