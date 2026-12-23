@@ -3,10 +3,18 @@
     <span class="inline-flex items-center gap-3.5 font-mono font-medium text-xs tracking-[.16em] uppercase text-faint before:content-[''] before:w-[26px] before:h-0.5 before:bg-accent reveal d1">05 / Competenze</span>
     <h1 class="mt-6 text-[clamp(34px,3.6vw,46px)] font-extrabold tracking-[-.025em] leading-[1.05] reveal d2 mb-14">Competenze tecniche</h1>
     <div class="grid md:grid-cols-2 gap-6">
-      <section class="border-t border-line pt-[22px] reveal d3"><h2 class="font-mono font-medium text-xs tracking-[.16em] uppercase text-accent">Backend</h2><ul class="tags tags-lg mt-[18px]"><li>Java</li><li>Spring Boot</li><li>Hibernate</li><li>Node.js</li><li>Python</li><li>JMS</li><li>REST</li><li>SOAP</li></ul></section>
-      <section class="border-t border-line pt-[22px] reveal d3"><h2 class="font-mono font-medium text-xs tracking-[.16em] uppercase text-accent">Database</h2><ul class="tags tags-lg mt-[18px]"><li>Oracle</li><li>MySQL</li><li>MongoDB</li><li>SQL</li></ul></section>
-      <section class="border-t border-line pt-[22px] reveal d4"><h2 class="font-mono font-medium text-xs tracking-[.16em] uppercase text-accent">Frontend</h2><ul class="tags tags-lg mt-[18px]"><li>Angular</li><li>TypeScript</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Bootstrap</li><li>jQuery</li></ul></section>
-      <section class="border-t border-line pt-[22px] reveal d4"><h2 class="font-mono font-medium text-xs tracking-[.16em] uppercase text-accent">Strumenti</h2><ul class="tags tags-lg mt-[18px]"><li>Git</li><li>GitHub</li><li>Jenkins</li><li>Docker</li><li>Postman</li><li>Swagger</li><li>JUnit</li><li>RestAssured</li></ul></section>
+      @for (skill of getSkills(); track $index) {
+        <section class="border-t border-line pt-5.5 reveal d3">
+          <h2 class="font-mono font-medium text-xs tracking-[.16em] uppercase text-accent">
+            {{ skill.type }}
+          </h2>
+          <ul class="tags tags-lg mt-4.5">
+            @for (element of skill.elements; track $index){
+              <li> {{ element }}
+            }
+          </ul>
+        </section>
+      }
     </div>
   </div>
 </div>

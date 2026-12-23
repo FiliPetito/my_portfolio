@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { FirebaseService } from '../../service/firebase-service';
 
 @Component({
   selector: 'app-skills-component',
@@ -6,4 +7,11 @@ import { Component } from '@angular/core';
   templateUrl: './skills-component.html',
   styleUrl: './skills-component.css',
 })
-export class SkillsComponent {}
+export class SkillsComponent {
+  private readonly fb = inject(FirebaseService);
+  private content = this.fb.content;
+
+  getSkills() {
+    return this.content()?.skills;
+  }
+}

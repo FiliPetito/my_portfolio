@@ -22,70 +22,98 @@
 
       <section class="mt-16 reveal d3">
         <h2 class="font-mono font-medium text-xs tracking-[.16em] uppercase text-faint flex items-center gap-3.5 mb-7 before:content-[''] before:w-[26px] before:h-0.5 before:bg-accent">Percorso universitario</h2>
-        <div class="grid md:grid-cols-[150px_1fr] gap-x-7 gap-y-1.5 py-[22px] border-t border-line last:border-b">
-          <span class="font-mono font-medium text-[12.5px] leading-6 tracking-[.05em] text-[#8A877C]">09/2025 — oggi</span>
-          <div>
-            <div class="flex flex-wrap items-center justify-between gap-3 text-[17px] leading-6 font-semibold tracking-[-.01em]"><span>Università Mercatorum · online <span class="font-mono font-normal text-xs text-[#9A978C] tracking-[.04em]">Roma</span></span><span class="font-mono font-medium text-[10.5px] leading-none tracking-[.14em] uppercase px-[11px] py-1.5 rounded-full border whitespace-nowrap border-accent/50 text-accent">In corso</span></div>
-            <div class="mt-1 text-sm font-medium text-muted">Corso di laurea in Ingegneria Informatica (L-8)</div>
-            <p class="mt-2 text-[14.5px] leading-[1.6] text-[#6B6860] max-w-[560px]">Studi in corso, nessun titolo ancora conseguito. Prosegue il percorso iniziato alla Parthenope: gli esami già sostenuti sono stati trasferiti.</p>
-          </div>
-        </div>
-        <div class="grid md:grid-cols-[150px_1fr] gap-x-7 gap-y-1.5 py-[22px] border-t border-line last:border-b">
-          <span class="font-mono font-medium text-[12.5px] leading-6 tracking-[.05em] text-[#8A877C]">09/2021 — 09/2025</span>
-          <div>
-            <div class="flex flex-wrap items-center justify-between gap-3 text-[17px] leading-6 font-semibold tracking-[-.01em]"><span>Università degli Studi di Napoli Parthenope <span class="font-mono font-normal text-xs text-[#9A978C] tracking-[.04em]">Napoli</span></span><span class="font-mono font-medium text-[10.5px] leading-none tracking-[.14em] uppercase px-[11px] py-1.5 rounded-full border whitespace-nowrap border-dashed border-faint text-faint">Esami trasferiti</span></div>
-            <div class="mt-1 text-sm font-medium text-muted">Corso di laurea in Informatica, non concluso</div>
-            <p class="mt-2 text-[14.5px] leading-[1.6] text-[#6B6860] max-w-[560px]">Percorso non portato a termine in questa sede: gli esami sostenuti sono stati trasferiti alla Mercatorum. Progetto d’esame di Programmazione 1: traduttore di parole e frasi dall’inglese all’italiano e Game of Life, sviluppati in C.</p>
-          </div>
-        </div>
+
+        @for (education of getEducation(); track $index){
+          @if(education.type == 'university'){
+            <div class="grid md:grid-cols-[150px_1fr] gap-x-7 gap-y-1.5 py-[22px] border-t border-line last:border-b">
+              <span class="font-mono font-medium text-[12.5px] leading-6 tracking-[.05em] text-[#8A877C]">
+                {{ education.startDate.toDate() | date: 'MM/y' }} —
+                {{ education.endDate ? (education.endDate.toDate() |  date: 'MM/y') : 'oggi' }}
+              </span>
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-3 text-[17px] leading-6 font-semibold tracking-[-.01em]">
+                  <span>  {{ education.institution }}
+                    <span class="font-mono font-normal text-xs text-[#9A978C] tracking-[.04em]">
+                      {{ education.location }}
+                    </span>
+                  </span>
+                  @if (education.status == 'in_progress') {
+                    <span class="font-mono font-medium text-[10.5px] leading-none tracking-[.14em] uppercase px-[11px] py-1.5 rounded-full border whitespace-nowrap border-accent/50 text-accent">
+                      In corso
+                    </span>
+                  }
+                  @if (education.status == 'transferred') {
+                    <span class="font-mono font-medium text-[10.5px] leading-none tracking-[.14em] uppercase px-[11px] py-1.5 rounded-full border whitespace-nowrap border-dashed border-faint text-faint">
+                      Esami trasferiti
+                    </span>
+                  }
+
+                </div>
+                <div class="mt-1 text-sm font-medium text-muted">
+                  {{ education.course }}
+                </div>
+                <p class="mt-2 text-[14.5px] leading-[1.6] text-[#6B6860] max-w-[560px]">
+                  {{ education.description }}
+                </p>
+              </div>
+            </div>
+          }
+        }
       </section>
 
       <section class="mt-16 reveal d4">
         <h2 class="font-mono font-medium text-xs tracking-[.16em] uppercase text-faint flex items-center gap-3.5 mb-7 before:content-[''] before:w-[26px] before:h-0.5 before:bg-accent">Titolo di studio</h2>
-        <div class="grid md:grid-cols-[150px_1fr] gap-x-7 gap-y-1.5 py-[22px] border-t border-line last:border-b">
-          <span class="font-mono font-medium text-[12.5px] leading-6 tracking-[.05em] text-[#8A877C]">07/2019</span>
-          <div>
-            <div class="flex flex-wrap items-center justify-between gap-3 text-[17px] leading-6 font-semibold tracking-[-.01em]"><span>Liceo scientifico tradizionale <span class="font-mono font-normal text-xs text-[#9A978C] tracking-[.04em]">Aversa</span></span><span class="font-mono font-medium text-[10.5px] leading-none tracking-[.14em] uppercase px-[11px] py-1.5 rounded-full border whitespace-nowrap border-ink bg-ink text-bg">Conseguito</span></div>
-            <div class="mt-1 text-sm font-medium text-muted">Istituto Giancarlo Siani</div>
 
-          </div>
-        </div>
+        @for (education of getEducation(); track $index){
+          @if(education.type == 'high_school'){
+            <div class="grid md:grid-cols-[150px_1fr] gap-x-7 gap-y-1.5 py-[22px] border-t border-line last:border-b">
+              <span class="font-mono font-medium text-[12.5px] leading-6 tracking-[.05em] text-[#8A877C]">
+                {{ education.startDate.toDate() | date: 'y' }}
+              </span>
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-3 text-[17px] leading-6 font-semibold tracking-[-.01em]">
+                  <span> {{ education.course }}
+                    <span class="font-mono font-normal text-xs text-[#9A978C] tracking-[.04em]">
+                      {{ education.location }}
+                    </span>
+                  </span>
+                  @if (education.status == 'completed') {
+                    <span class="font-mono font-medium text-[10.5px] leading-none tracking-[.14em] uppercase px-2.75 py-1.5 rounded-full border whitespace-nowrap border-ink bg-ink text-bg">
+                    Conseguito
+                  </span>
+                  }
+
+                </div>
+                <div class="mt-1 text-sm font-medium text-muted">
+                  {{ education.institution }}
+                </div>
+
+              </div>
+            </div>
+          }
+        }
+
       </section>
 
       <section class="mt-16 reveal d4">
-        <h2 class="font-mono font-medium text-xs tracking-[.16em] uppercase text-faint flex items-center gap-3.5 mb-7 before:content-[''] before:w-[26px] before:h-0.5 before:bg-accent">Licenze e certificazioni</h2>
-        <div class="grid md:grid-cols-[150px_1fr] gap-x-7 gap-y-1.5 py-[22px] border-t border-line last:border-b">
-          <span class="font-mono font-medium text-[12.5px] leading-6 tracking-[.05em] text-[#8A877C]">12/2024</span>
-          <div>
-            <div class="flex flex-wrap items-center justify-between gap-3 text-[17px] leading-6 font-semibold tracking-[-.01em]"><span>Game Development with Unity</span></div>
-            <div class="mt-1 text-sm font-medium text-muted">Alten</div>
+        <h2 class="font-mono font-medium text-xs tracking-[.16em] uppercase text-faint flex items-center gap-3.5 mb-7 before:content-[''] before:w-6.5 before:h-0.5 before:bg-accent">Licenze e certificazioni</h2>
+        @if (getCertification()) {
+          @for (certificate of getCertification(); track $index) {
+            <div class="grid md:grid-cols-[150px_1fr] gap-x-7 gap-y-1.5 py-5.5 border-t border-line last:border-b">
+              <span class="font-mono font-medium text-[12.5px] leading-6 tracking-wider text-[#8A877C]">
+                {{ certificate.date.toDate() | date: 'y' }}
+              </span>
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-3 text-[17px] leading-6 font-semibold tracking-[-.01em]">
+                  <span> {{ certificate.name }}</span></div>
+                <div class="mt-1 text-sm font-medium text-muted">
+                  {{ certificate.issuer }}
+                </div>
 
-          </div>
-        </div>
-        <div class="grid md:grid-cols-[150px_1fr] gap-x-7 gap-y-1.5 py-[22px] border-t border-line last:border-b">
-          <span class="font-mono font-medium text-[12.5px] leading-6 tracking-[.05em] text-[#8A877C]">11/2024</span>
-          <div>
-            <div class="flex flex-wrap items-center justify-between gap-3 text-[17px] leading-6 font-semibold tracking-[-.01em]"><span>Introduzione a Unity 3D</span></div>
-            <div class="mt-1 text-sm font-medium text-muted">Accademia Domani</div>
-
-          </div>
-        </div>
-        <div class="grid md:grid-cols-[150px_1fr] gap-x-7 gap-y-1.5 py-[22px] border-t border-line last:border-b">
-          <span class="font-mono font-medium text-[12.5px] leading-6 tracking-[.05em] text-[#8A877C]">2024</span>
-          <div>
-            <div class="flex flex-wrap items-center justify-between gap-3 text-[17px] leading-6 font-semibold tracking-[-.01em]"><span>MySQL Fundamentals</span></div>
-            <div class="mt-1 text-sm font-medium text-muted">Alten</div>
-
-          </div>
-        </div>
-        <div class="grid md:grid-cols-[150px_1fr] gap-x-7 gap-y-1.5 py-[22px] border-t border-line last:border-b">
-          <span class="font-mono font-medium text-[12.5px] leading-6 tracking-[.05em] text-[#8A877C]">2020</span>
-          <div>
-            <div class="flex flex-wrap items-center justify-between gap-3 text-[17px] leading-6 font-semibold tracking-[-.01em]"><span>Angular 7</span></div>
-            <div class="mt-1 text-sm font-medium text-muted">Alten</div>
-
-          </div>
-        </div>
+              </div>
+            </div>
+          }
+        }
       </section>
     </div>
   </div>

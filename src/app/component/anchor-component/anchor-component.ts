@@ -1,11 +1,11 @@
 import {
-  Component,
   AfterViewInit,
-  OnDestroy,
-  ViewChildren,
-  QueryList,
+  Component,
   ElementRef,
   inject,
+  OnDestroy,
+  QueryList,
+  ViewChildren,
 } from '@angular/core';
 
 import { FirebaseService } from '../../service/firebase-service';
@@ -20,7 +20,7 @@ export class AnchorComponent implements AfterViewInit, OnDestroy {
   private io?: IntersectionObserver;
 
   private readonly fb = inject(FirebaseService);
-  content = this.fb.content;
+  private content = this.fb.content;
 
   @ViewChildren('link')
   private links!: QueryList<ElementRef<HTMLAnchorElement>>;

@@ -1,0 +1,76 @@
+<section class="pt-32.5 md:pt-42.5 pb-32">
+  <div class="mx-auto max-w-wrap px-6 sm:px-14">
+    @if (user(); as u) {
+      <header>
+        <span
+          class="inline-flex items-center gap-3.5 font-mono font-medium text-xs tracking-[.16em] uppercase text-faint before:content-[''] before:w-6.5 before:h-0.5 before:bg-accent"
+        >
+          Area riservata
+        </span>
+        <h1 class="mt-5.5 text-[34px] font-extrabold tracking-[-.02em] leading-tight">Back Office</h1>
+      </header>
+
+      <!-- Scheda utente (stesso linguaggio della card admin) -->
+      <div
+        class="mt-8 flex flex-wrap items-center gap-5 rounded-xl border border-line bg-white/50 p-6 sm:p-8"
+      >
+        @if (u.photoURL) {
+          <img [src]="u.photoURL" alt="Avatar" class="h-14 w-14 rounded-full object-cover" height="56" width="56" />
+        }
+        <div class="min-w-0 flex-1">
+          <p class="truncate text-lg font-semibold text-ink">Ciao, {{ u.displayName }}</p>
+          <p class="mt-0.5 truncate text-sm text-muted">{{ u.email }}</p>
+        </div>
+        <button
+          (click)="logout()"
+          class="rounded-md border border-line bg-white/40 px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-[.18em] uppercase text-ink transition hover:bg-ink hover:text-bg"
+        >
+          Esci
+        </button>
+      </div>
+
+      <!-- Schede -->
+      <nav class="mt-8 flex gap-2 overflow-x-auto pb-1" aria-label="Sezioni back office">
+        @for (t of tabs; track t.label) {
+          <button
+            (click)="tab.set(t)"
+            [class]="tab() === t ? 'bg-ink text-bg' : 'border border-line text-muted hover:border-ink/40 hover:text-ink'"
+            class="whitespace-nowrap rounded-full px-4 py-1.5 font-mono text-[11px] font-medium tracking-[.18em] uppercase transition"
+          >
+            {{ t.label }}
+          </button>
+        }
+      </nav>
+
+      @if (draft(); as model) {
+        <div class="mt-6">
+          @for (t of [tab()]; track t.label) {
+            <app-fields [fields]="t.fields" [model]="model" />
+          }
+        </div>
+      }
+    } @else {
+      <p class="pt-10 font-mono text-sm tracking-[.1em] uppercase text-muted">Caricamento…</p>
+    }
+
+    <!-- Barra di salvataggio -->
+    @if (draft() && user()) {
+      <footer
+        class="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-white/80 py-3.5 backdrop-blur-md"
+      >
+        <div class="mx-auto flex max-w-wrap items-center justify-between gap-4 px-6 sm:px-14">
+          <span class="font-mono text-[11px] font-medium tracking-[.14em] uppercase text-accent">
+            {{ message() || (dirty() ? 'Modifiche non salvate' : '') }}
+          </span>
+          <button
+            (click)="save()"
+            [disabled]="busy() || !dirty()"
+            class="rounded-[9px] bg-accent px-6 py-2 text-sm font-semibold text-[#F7F4EE] transition hover:bg-[#b0472a] disabled:opacity-40"
+          >
+            {{ busy() ? 'Salvo…' : 'Salva' }}
+          </button>
+        </div>
+      </footer>
+    }
+  </div>
+</section>
