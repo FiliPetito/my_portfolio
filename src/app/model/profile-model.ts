@@ -67,4 +67,5 @@ export interface ProfileContent {
   skills?: Skill[] | null;
   education?: EducationModel[] | null;
   certification?: CertificationModel[] | null;
+  site: string;
 }
